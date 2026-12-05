@@ -1,6 +1,5 @@
 extends KinematicBody
 
-# --- Konstanta ---
 const GRAVITY = 20.0
 const MAX_SPEED = 7.0
 const SPRINT_SPEED = 14.0
@@ -12,33 +11,39 @@ const MIN_FLOOR_Y_VELOCITY = -0.5
 const INTERACT_DISTANCE = 3.0
 
 const MAX_CAMERA_X_DEGREE = 70.0
-const MOUSE_SENSITIVITY = 0.52
+const DEFAULT_SENSITIVITY = 0.52
 const CAMERA_BOB_SPEED = 12.0
 const CAMERA_BOB_HEIGHT = 0.2
 const VIEWBOB_INTERP_SPEED = 10.0
 
-# --- Nodes ---
 export(NodePath) var pause_menu_path = NodePath()
-onready var _pause_menu_node = get_node(pause_menu_path) if pause_menu_path else null
 
+var _pause_menu_node = null
 onready var _camera = $RotationHelper/Camera
 onready var _rotation_helper = $RotationHelper
 onready var _raycast = $RotationHelper/InteractRaycast
 onready var _flashlight = $RotationHelper/Camera/Flashlight
 onready var _interact_ui = $RotationHelper/Camera/InteractUI
 
-# --- State ---
 var velocity := Vector3.ZERO
 var _is_mouse_captured := true
 var _viewbob_timer := 0.0
 var _is_sprinting := false
 
 func _ready():
+	_resolve_pause_menu()
 	_setup_raycast()
 	_setup_flashlight()
-	_setup_pause_menu()
 	_setup_interact_ui()
 	pause_mode = Node.PAUSE_MODE_PROCESS
+	if not get_tree().paused:
+		_capture_mouse(true)
+
+func _resolve_pause_menu():
+	if not pause_menu_path.is_empty():
+		_pause_menu_node = get_node_or_null(pause_menu_path)
+	if not _pause_menu_node:
+		_pause_menu_node = find_node("PauseMenu", true, false)
 
 func _setup_raycast():
 	if _raycast:
@@ -46,16 +51,11 @@ func _setup_raycast():
 		_raycast.cast_to = Vector3(0, 0, -INTERACT_DISTANCE)
 		_raycast.collide_with_areas = true
 		_raycast.collide_with_bodies = true
+		_raycast.add_exception(self)
 
 func _setup_flashlight():
 	if _flashlight:
 		_flashlight.visible = false
-
-func _setup_pause_menu():
-	if not _pause_menu_node:
-		_pause_menu_node = find_node("PauseMenu", true, false)
-	if _pause_menu_node:
-		_pause_menu_node.visible = false
 
 func _setup_interact_ui():
 	if _interact_ui:
@@ -64,24 +64,34 @@ func _setup_interact_ui():
 		if not InteractionManager.is_connected("interactable_changed", self, "_on_interactable_changed"):
 			InteractionManager.connect("interactable_changed", self, "_on_interactable_changed")
 
+func _get_sensitivity() -> float:
+	if SettingsManager:
+		return SettingsManager.mouse_sensitivity
+	return DEFAULT_SENSITIVITY
+
 func _input(event: InputEvent):
-	if _is_mouse_captured and event is InputEventMouseMotion:
-		_rotate_camera(event.relative * -MOUSE_SENSITIVITY)
-	
 	if event.is_action_pressed("ui_cancel"):
 		_toggle_pause()
 		get_tree().set_input_as_handled()
-	
-	if not _is_mouse_captured and not get_tree().paused:
+		return
+
+	if get_tree().paused:
+		return
+
+	if _is_mouse_captured and event is InputEventMouseMotion:
+		_rotate_camera(event.relative * -_get_sensitivity())
+
+	if not _is_mouse_captured:
 		if event is InputEventMouseButton and event.pressed:
 			_capture_mouse(true)
 			get_tree().set_input_as_handled()
-	
+			return
+
 	if event.is_action_pressed("interact"):
 		if InteractionManager:
 			InteractionManager.do_interact()
 		get_tree().set_input_as_handled()
-	
+
 	if event.is_action_pressed("flashlight"):
 		if _flashlight:
 			_flashlight.visible = not _flashlight.visible
@@ -90,23 +100,19 @@ func _input(event: InputEvent):
 func _physics_process(delta: float):
 	if get_tree().paused:
 		return
-	
+
 	var input_vector = _get_input_vector()
-	
-	# ==========================================
-	# FIX: HOLD SHIFT LANGSUNG LARI (TANPA W)
-	# ==========================================
+
 	if Input.is_action_pressed("sprint"):
-		input_vector.y = 1.0 # Otomatis jalankan ke depan (forward)
-	# ==========================================
-	
+		input_vector.y = 1.0
+
 	var is_walking = input_vector.length() > 0.0
 	if is_walking:
 		input_vector = input_vector.normalized()
-	
+
 	_is_sprinting = is_walking and Input.is_action_pressed("sprint")
 	var speed = SPRINT_SPEED if _is_sprinting else MAX_SPEED
-	
+
 	_apply_movement(delta, input_vector, speed, is_walking)
 	_update_interact_raycast()
 
@@ -123,43 +129,42 @@ func _apply_movement(delta: float, input: Vector2, speed: float, is_walking: boo
 	dir.y = 0
 	if dir.length_squared() > 0:
 		dir = dir.normalized()
-	
+
 	velocity.y -= GRAVITY * delta
-	
+
 	var h_vel = Vector3(velocity.x, 0, velocity.z)
 	var target = dir * speed
-	
+
 	var accel = MOVE_ACCEL
 	if _is_sprinting:
 		accel = MOVE_ACCEL * 1.5
 	if dir.dot(h_vel) <= 0:
 		accel = MOVE_DEACCEL
-	
+
 	h_vel = h_vel.linear_interpolate(target, accel * delta)
 	velocity.x = h_vel.x
 	velocity.z = h_vel.z
-	
+
 	var on_floor = is_on_floor()
 	velocity = move_and_slide_with_snap(
 		velocity,
 		-get_floor_normal() * FLOOR_SNAP_LENGTH if on_floor else Vector3.ZERO,
 		Vector3.UP, true, 4, MAX_SLOPE_ANGLE
 	)
-	
+
 	if on_floor and velocity.y < MIN_FLOOR_Y_VELOCITY:
 		velocity.y = MIN_FLOOR_Y_VELOCITY
-	
-	# Viewbob
+
 	if is_walking and on_floor:
 		var mult = 1.5 if _is_sprinting else 1.0
 		var speed_factor = speed / 7.0
 		_viewbob_timer += delta * CAMERA_BOB_SPEED * speed_factor * mult
 	else:
 		_viewbob_timer = 0.0
-	
+
 	var bob_y = sin(_viewbob_timer) * CAMERA_BOB_HEIGHT
 	var bob_roll = sin(_viewbob_timer + PI) * 0.03 if is_walking else 0.0
-	
+
 	_camera.transform.origin = _camera.transform.origin.linear_interpolate(
 		Vector3(0, bob_y, 0), VIEWBOB_INTERP_SPEED * delta)
 	_camera.rotation.z = lerp(_camera.rotation.z, deg2rad(bob_roll), VIEWBOB_INTERP_SPEED * delta)
@@ -167,16 +172,15 @@ func _apply_movement(delta: float, input: Vector2, speed: float, is_walking: boo
 func _update_interact_raycast():
 	if not _raycast or not InteractionManager:
 		return
-	
+
 	_raycast.force_raycast_update()
-	
+
 	var target = null
-	
 	if _raycast.is_colliding():
 		var collider = _raycast.get_collider()
 		if collider and collider.is_in_group("interactable"):
 			target = collider
-	
+
 	InteractionManager.set_target(target, self)
 
 func _on_interactable_changed(interactable):
@@ -189,17 +193,12 @@ func _on_interactable_changed(interactable):
 			_interact_ui.visible = true
 
 func _toggle_pause():
-	var will_pause = not get_tree().paused
-	get_tree().paused = will_pause
-	
-	if will_pause:
-		if _pause_menu_node:
-			_pause_menu_node.visible = true
-		_capture_mouse(false)
+	if _pause_menu_node and _pause_menu_node.has_method("set_is_paused"):
+		_pause_menu_node.set_is_paused(not _pause_menu_node.is_paused)
 	else:
-		if _pause_menu_node:
-			_pause_menu_node.visible = false
-		_capture_mouse(true)
+		var will_pause = not get_tree().paused
+		get_tree().paused = will_pause
+		_capture_mouse(not will_pause)
 
 func _capture_mouse(capture: bool):
 	_is_mouse_captured = capture
