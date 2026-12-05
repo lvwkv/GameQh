@@ -1,0 +1,302 @@
+[gd_scene load_steps=18 format=2]
+
+[ext_resource path="res://scripts/mainmenu.gd" type="Script" id=1]
+[ext_resource path="res://scripts/maptest.gd" type="Script" id=2]
+[ext_resource path="res://textures/D.E.E.D VHS TAPE.png" type="Texture" id=3]
+
+[sub_resource type="DynamicFontData" id=1]
+font_path = "res://fonts/FontsFree-Net-Arial-medium.ttf"
+
+[sub_resource type="DynamicFont" id=2]
+size = 117
+extra_spacing_char = -9
+font_data = SubResource( 1 )
+
+[sub_resource type="DynamicFontData" id=17]
+font_path = "res://fonts/FontsFree-Net-Arial-medium.ttf"
+
+[sub_resource type="DynamicFont" id=13]
+size = 60
+font_data = SubResource( 17 )
+
+[sub_resource type="StyleBoxFlat" id=14]
+bg_color = Color( 0.619608, 0.337255, 0.337255, 1 )
+corner_radius_top_left = 52
+corner_radius_top_right = 26
+corner_radius_bottom_right = 13
+
+[sub_resource type="StyleBoxFlat" id=15]
+bg_color = Color( 0.223529, 0.0745098, 0.0745098, 1 )
+corner_radius_top_left = 52
+corner_radius_top_right = 26
+corner_radius_bottom_right = 13
+
+[sub_resource type="StyleBoxFlat" id=16]
+bg_color = Color( 0, 0, 0, 1 )
+corner_radius_top_left = 52
+corner_radius_top_right = 26
+corner_radius_bottom_right = 13
+
+[sub_resource type="DynamicFontData" id=12]
+font_path = "res://fonts/FontsFree-Net-Arial-medium.ttf"
+
+[sub_resource type="DynamicFont" id=18]
+size = 48
+font_data = SubResource( 12 )
+
+[sub_resource type="DynamicFont" id=19]
+size = 52
+font_data = SubResource( 12 )
+
+[sub_resource type="CubeMesh" id=20]
+size = Vector3( 10, 0.8, 12 )
+
+[sub_resource type="BoxShape" id=21]
+extents = Vector3( 10, 0.8, 12 )
+
+[sub_resource type="Animation" id=22]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector3( 0.296106, 1.66244, 0.231733 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector3( -2.20451, -90, -7.41181e-05 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:translation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector3( -4.15562, 2.88233, 0.242436 ) ]
+}
+
+[sub_resource type="Animation" id=23]
+resource_name = "rotate"
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.4, 1 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( 0.296106, 4.23076, 0.257479 ), Vector3( 0.296106, 6.63145, 0.249758 ), Vector3( 0.296106, 1.66244, 0.231733 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.6, 1 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( -2.20451, -90, -7.41181e-05 ), Vector3( 56.1233, 69.7819, -177.284 ), Vector3( 8.30985, 31.9118, 121.78 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:translation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector3( -4.15562, 2.88233, 0.242436 ), Vector3( -17.4735, 2.88233, 0.242436 ) ]
+}
+
+[node name="Control" type="Control"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -512.0
+margin_top = -300.0
+margin_right = 512.0
+margin_bottom = 300.0
+script = ExtResource( 1 )
+
+[node name="DEEDVhsTape" type="Sprite" parent="."]
+visible = false
+position = Vector2( 754, 302 )
+scale = Vector2( 0.9375, 1.52917 )
+texture = ExtResource( 3 )
+
+[node name="titlegame(sementara)" type="Label" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -501.0
+margin_top = -336.0
+margin_right = -75.0
+margin_bottom = -203.0
+custom_fonts/font = SubResource( 2 )
+text = "AkmalZ"
+align = 1
+
+[node name="buttons" type="Control" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -517.0
+margin_top = -137.0
+margin_right = -79.0
+margin_bottom = 145.0
+
+[node name="play" type="Button" parent="buttons"]
+anchor_left = 0.047619
+anchor_top = 0.191057
+anchor_right = 0.952381
+anchor_bottom = 0.46748
+custom_colors/font_color = Color( 1, 1, 1, 1 )
+custom_colors/font_color_hover = Color( 0, 0, 0, 1 )
+custom_colors/font_color_pressed = Color( 1, 1, 1, 1 )
+custom_fonts/font = SubResource( 13 )
+custom_styles/hover = SubResource( 14 )
+custom_styles/pressed = SubResource( 15 )
+custom_styles/normal = SubResource( 16 )
+text = "Play"
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Settings" type="Button" parent="buttons"]
+anchor_left = 0.0388128
+anchor_top = 0.531915
+anchor_right = 0.6621
+anchor_bottom = 0.808511
+custom_colors/font_color = Color( 1, 1, 1, 1 )
+custom_colors/font_color_hover = Color( 0, 0, 0, 1 )
+custom_colors/font_color_pressed = Color( 1, 1, 1, 1 )
+custom_fonts/font = SubResource( 18 )
+custom_styles/hover = SubResource( 14 )
+custom_styles/pressed = SubResource( 15 )
+custom_styles/normal = SubResource( 16 )
+text = "SettingWIP"
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Quit" type="Button" parent="buttons"]
+anchor_left = 0.694064
+anchor_top = 0.531915
+anchor_right = 0.961187
+anchor_bottom = 0.808511
+custom_colors/font_color = Color( 1, 1, 1, 1 )
+custom_colors/font_color_hover = Color( 0, 0, 0, 1 )
+custom_colors/font_color_pressed = Color( 1, 1, 1, 1 )
+custom_fonts/font = SubResource( 19 )
+custom_styles/hover = SubResource( 14 )
+custom_styles/pressed = SubResource( 15 )
+custom_styles/normal = SubResource( 16 )
+text = "Quit"
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Spatial" type="Spatial" parent="."]
+visible = false
+script = ExtResource( 2 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Spatial"]
+mesh = SubResource( 20 )
+skeleton = NodePath("")
+
+[node name="StaticBody" type="StaticBody" parent="Spatial/MeshInstance"]
+
+[node name="CollisionShape" type="CollisionShape" parent="Spatial/MeshInstance/StaticBody"]
+shape = SubResource( 21 )
+
+[node name="MeshInstance2" type="MeshInstance" parent="Spatial"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0788676, 7.18666, 0.0541787 )
+mesh = SubResource( 20 )
+skeleton = NodePath("")
+
+[node name="StaticBody" type="StaticBody" parent="Spatial/MeshInstance2"]
+
+[node name="CollisionShape" type="CollisionShape" parent="Spatial/MeshInstance2/StaticBody"]
+shape = SubResource( 21 )
+
+[node name="MeshInstance4" type="MeshInstance" parent="Spatial"]
+transform = Transform( 1, 0, 0, 0, -0.0269097, 0.999638, 0, -0.999638, -0.0269097, -0.0788676, 2.93527, 6.26437 )
+mesh = SubResource( 20 )
+skeleton = NodePath("")
+
+[node name="StaticBody" type="StaticBody" parent="Spatial/MeshInstance4"]
+
+[node name="CollisionShape" type="CollisionShape" parent="Spatial/MeshInstance4/StaticBody"]
+shape = SubResource( 21 )
+
+[node name="MeshInstance6" type="MeshInstance" parent="Spatial"]
+transform = Transform( -4.37114e-08, 0.999638, 0.0269097, 0, -0.0269097, 0.999638, 1, 4.36956e-08, 1.17626e-09, 5.54895, 2.88233, 0.242436 )
+mesh = SubResource( 20 )
+skeleton = NodePath("")
+
+[node name="StaticBody" type="StaticBody" parent="Spatial/MeshInstance6"]
+
+[node name="CollisionShape" type="CollisionShape" parent="Spatial/MeshInstance6/StaticBody"]
+shape = SubResource( 21 )
+
+[node name="MeshInstance7" type="MeshInstance" parent="Spatial"]
+transform = Transform( -2.76776e-08, 0.0639482, -0.231561, -3.82761e-07, 1.66121, 0.00891395, 0.296106, 2.15334e-06, -1.01219e-08, -4.15562, 2.88233, 0.242436 )
+mesh = SubResource( 20 )
+skeleton = NodePath("")
+
+[node name="StaticBody" type="StaticBody" parent="Spatial/MeshInstance7"]
+
+[node name="CollisionShape" type="CollisionShape" parent="Spatial/MeshInstance7/StaticBody"]
+shape = SubResource( 21 )
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Spatial/MeshInstance7"]
+anims/RESET = SubResource( 22 )
+anims/rotate = SubResource( 23 )
+
+[node name="DirectionalLight" type="DirectionalLight" parent="Spatial"]
+transform = Transform( -0.959776, 0, -0.280767, 0, 1, 0, 0.280767, 0, -0.959776, 0, 7.95298, -13.4888 )
+visible = false
+light_energy = 0.407
+light_indirect_energy = 0.0
+shadow_enabled = true
+directional_shadow_split_1 = 0.264
+directional_shadow_split_2 = 0.027
+
+[node name="Camera" type="Camera" parent="Spatial"]
+transform = Transform( -0.819152, 0, 0.573576, 0, 1, 0, -0.573576, 0, -0.819152, 16.849, 3.69268, -9.7297 )
+fov = 73.009
+
+[connection signal="mouse_entered" from="buttons/play" to="." method="_on_play_mouse_entered"]
+[connection signal="pressed" from="buttons/play" to="." method="_on_play_pressed"]
+[connection signal="mouse_entered" from="buttons/Settings" to="." method="_on_Settings_mouse_entered"]
+[connection signal="pressed" from="buttons/Settings" to="." method="_on_Settings_pressed"]
+[connection signal="mouse_entered" from="buttons/Quit" to="." method="_on_Quit_mouse_entered"]
+[connection signal="pressed" from="buttons/Quit" to="." method="_on_Quit_pressed"]
