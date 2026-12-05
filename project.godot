@@ -23,6 +23,7 @@ config/icon="res://icon.png"
 Fade="*res://addons/UniversalFade/Fade.gd"
 GameManager="*res://addons/GameManager.gd"
 InteractionManager="*res://addons/InteractionManager.gd"
+SettingsManager="*res://addons/SettingsManager.gd"
 
 [display]
 
