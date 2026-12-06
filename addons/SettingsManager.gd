@@ -1,7 +1,7 @@
 # ============================================================
 # SettingsManager.gd - Autoload, save/load settings (Godot 3.5)
 # ============================================================
-extends CanvasLayer
+extends Node
 
 const SAVE_PATH = "user://settings.cfg"
 const DEFAULT_SENSITIVITY = 0.52
@@ -16,16 +16,8 @@ var _settings_menu = null
 
 func _ready():
 	pause_mode = Node.PAUSE_MODE_PROCESS
-	layer = 50
 	load_settings()
 	apply_all()
-
-	# Instance SettingsMenu sebagai child autoload (selalu ada di tree)
-	var menu_scene = load("res://scenes/SettingsMenu.tscn")
-	if menu_scene:
-		_settings_menu = menu_scene.instance()
-		_settings_menu.visible = false
-		add_child(_settings_menu)
 
 func load_settings():
 	var cfg = ConfigFile.new()
@@ -53,10 +45,7 @@ func apply_audio():
 		AudioServer.set_bus_mute(0, master_volume <= 0.001)
 
 func apply_display():
-	if fullscreen:
-		OS.window_fullscreen = true
-	else:
-		OS.window_fullscreen = false
+	OS.window_fullscreen = fullscreen
 
 func set_mouse_sensitivity(v):
 	mouse_sensitivity = clamp(v, 0.05, 2.0)
@@ -81,16 +70,21 @@ func reset_defaults():
 
 func open_menu():
 	if not _settings_menu:
-		return
-	_settings_menu.refresh()
-	_settings_menu.visible = true
-	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		var menu_scene = load("res://scenes/SettingsMenu.tscn")
+		if menu_scene:
+			_settings_menu = menu_scene.instance()
+			_settings_menu.visible = false
+			get_tree().root.add_child(_settings_menu)
+
+	if _settings_menu:
+		_settings_menu.refresh()
+		_settings_menu.visible = true
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 func close_menu():
 	if not _settings_menu:
 		return
 	_settings_menu.visible = false
-	# Kalau game tidak paused, kembalikan mouse capture ke player
 	if not get_tree().paused:
 		var players = get_tree().get_nodes_in_group("player")
 		if players.size() > 0 and players[0].has_method("_capture_mouse"):
