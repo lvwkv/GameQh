@@ -1,7 +1,7 @@
 # ============================================================
 # SettingsManager.gd - Autoload, save/load settings (Godot 3.5)
 # ============================================================
-extends Node
+extends CanvasLayer
 
 const SAVE_PATH = "user://settings.cfg"
 const DEFAULT_SENSITIVITY = 0.52
@@ -16,6 +16,7 @@ var _settings_menu = null
 
 func _ready():
 	pause_mode = Node.PAUSE_MODE_PROCESS
+	layer = 50
 	load_settings()
 	apply_all()
 
