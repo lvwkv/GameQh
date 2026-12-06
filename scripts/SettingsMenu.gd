@@ -17,6 +17,16 @@ func _ready():
 	fullscreen_check.connect("toggled", self, "_on_fullscreen_toggled")
 	back_button.connect("pressed", self, "_on_back_pressed")
 	reset_button.connect("pressed", self, "_on_reset_pressed")
+	$ColorRect.connect("gui_input", self, "_on_color_rect_gui_input")
+
+func _unhandled_input(event):
+	if visible and event.is_action_pressed("ui_cancel"):
+		SettingsManager.close_menu()
+		get_tree().set_input_as_handled()
+
+func _on_color_rect_gui_input(event):
+	if event is InputEventMouseButton and event.pressed and event.button_index == BUTTON_LEFT:
+		SettingsManager.close_menu()
 
 func refresh():
 	sensitivity_slider.value = SettingsManager.mouse_sensitivity
