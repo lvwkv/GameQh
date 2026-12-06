@@ -1,15 +1,16 @@
-extends Control
+extends CanvasLayer
 
-onready var sensitivity_slider = $Center/VBox/Sensitivity/Slider
-onready var sensitivity_value = $Center/VBox/Sensitivity/Value
-onready var master_slider = $Center/VBox/MasterVolume/Slider
-onready var master_value = $Center/VBox/MasterVolume/Value
-onready var fullscreen_check = $Center/VBox/Fullscreen
-onready var back_button = $Center/VBox/Buttons/Back
-onready var reset_button = $Center/VBox/Buttons/Reset
+onready var sensitivity_slider = $Control/Center/VBox/Sensitivity/Slider
+onready var sensitivity_value = $Control/Center/VBox/Sensitivity/Value
+onready var master_slider = $Control/Center/VBox/MasterVolume/Slider
+onready var master_value = $Control/Center/VBox/MasterVolume/Value
+onready var fullscreen_check = $Control/Center/VBox/Fullscreen
+onready var back_button = $Control/Center/VBox/Buttons/Back
+onready var reset_button = $Control/Center/VBox/Buttons/Reset
 
 func _ready():
 	pause_mode = Node.PAUSE_MODE_PROCESS
+	layer = 50
 	visible = false
 
 	sensitivity_slider.connect("value_changed", self, "_on_sensitivity_changed")
@@ -17,7 +18,7 @@ func _ready():
 	fullscreen_check.connect("toggled", self, "_on_fullscreen_toggled")
 	back_button.connect("pressed", self, "_on_back_pressed")
 	reset_button.connect("pressed", self, "_on_reset_pressed")
-	$ColorRect.connect("gui_input", self, "_on_color_rect_gui_input")
+	$Control/ColorRect.connect("gui_input", self, "_on_color_rect_gui_input")
 
 func _unhandled_input(event):
 	if visible and event.is_action_pressed("ui_cancel"):
