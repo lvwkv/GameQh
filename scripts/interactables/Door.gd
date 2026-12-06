@@ -1,14 +1,11 @@
 extends "res://addons/Interactable.gd"
-
 export(String) var anim_open = "Buka"
 export(String) var anim_close = "Tutup"
 export(AudioStream) var sound_open = null
 export(AudioStream) var sound_close = null
-
 var is_open = false
 onready var anim = get_node_or_null("AnimationPlayer")
 onready var audio = get_node_or_null("AudioStreamPlayer3D")
-
 func on_interact(player):
 	is_open = not is_open
 	if is_open:
